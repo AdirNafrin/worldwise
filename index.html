@@ -7,6 +7,8 @@
     <!-- viewport-fit=cover lets the page draw under the iPhone notch/home
          indicator; index.css then pads content back in with env(safe-area-inset-*). -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Changing this file is also what makes installed copies fetch the page again, with its security headers. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0f172a" />
     <meta name="description" content="WorldWise - a trivia game about the countries of the world" />
     <!-- These 4 tags are what makes "Add to Home Screen" on iOS actually
