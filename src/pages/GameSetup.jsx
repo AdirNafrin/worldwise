@@ -26,8 +26,8 @@ const CATEGORY_ICON = {
 // Selected-state color per difficulty (green/amber/red), doubling as a
 // quick visual cue for "easier" to "harder".
 const DIFFICULTY_COLOR = {
-  easy: 'border-green-600 bg-green-600 text-white',
-  medium: 'border-amber-500 bg-amber-500 text-white',
+  easy: 'border-green-700 bg-green-700 text-white',
+  medium: 'border-amber-700 bg-amber-700 text-white',
   hard: 'border-red-600 bg-red-600 text-white',
 };
 
@@ -52,7 +52,7 @@ function OptionCard({ selected, onClick, title, subtitle, icon }) {
         )}
         <p className="font-semibold">{title}</p>
       </div>
-      {subtitle && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
+      {subtitle && <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{subtitle}</p>}
     </button>
   );
 }
@@ -100,7 +100,7 @@ export function GameSetup() {
   };
 
   return (
-    <div className="mx-auto min-h-screen max-w-lg px-4 pb-28">
+    <main className="mx-auto min-h-screen max-w-lg px-4 pb-28">
       <TopBar title={t('setup.title')} onBack={true} />
 
       {/* Category: all real categories + "mixed", single-select grid. */}
@@ -189,6 +189,6 @@ export function GameSetup() {
           {t('setup.begin')}
         </button>
       </div>
-    </div>
+    </main>
   );
 }

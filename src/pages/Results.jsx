@@ -61,7 +61,7 @@ export function Results() {
   if (!data) return null;
 
   return (
-    <div className="mx-auto min-h-screen max-w-lg px-6 pb-10 pt-8">
+    <main className="mx-auto min-h-screen max-w-lg px-6 pb-10 pt-8">
       {/* Different headline when the round ended early from running out of
           lives, vs. a normal completed round or a practice session stopped
           by the player. */}
@@ -123,7 +123,7 @@ export function Results() {
           ))}
         </div>
       )}
-    </div>
+    </main>
   );
 }
 

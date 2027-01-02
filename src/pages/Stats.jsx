@@ -29,7 +29,7 @@ export function Stats() {
   }, [stats.countryMistakes]);
 
   return (
-    <div className="mx-auto min-h-screen max-w-lg px-4 pb-10">
+    <main className="mx-auto min-h-screen max-w-lg px-4 pb-10">
       <TopBar title={t('stats.title')} onBack={true} />
 
       {/* Recent games: newest 10, with category/difficulty/region/date and
@@ -135,6 +135,6 @@ export function Stats() {
           setConfirmOpen(false);
         }}
       />
-    </div>
+    </main>
   );
 }

@@ -20,22 +20,22 @@ function BackIcon({ dir }) {
 // differently mid-flow).
 export function TopBar({ title, onBack, actions }) {
   const navigate = useNavigate();
-  const { dir } = useI18n();
+  const { dir, t } = useI18n();
 
   return (
-    <div className="flex items-center gap-3 px-4 py-4">
+    <header className="flex items-center gap-3 px-4 py-4">
       {onBack && (
         <button
           onClick={onBack === true ? () => navigate(-1) : onBack}
           className="rounded-full p-2 hover:bg-slate-200/60 dark:hover:bg-slate-800"
-          aria-label="back"
+          aria-label={t('common.back')}
         >
           <BackIcon dir={dir} />
         </button>
       )}
       <h1 className="flex-1 text-lg font-semibold">{title}</h1>
       <div className="flex items-center gap-2">{actions}</div>
-    </div>
+    </header>
   );
 }
 
@@ -49,7 +49,8 @@ export function LanguageToggle() {
     <button
       onClick={() => setLang(lang === 'he' ? 'en' : 'he')}
       className="rounded-full border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800"
-      aria-label="toggle language"
+      lang={lang === 'he' ? 'en' : 'he'}
+      aria-label={lang === 'he' ? 'EN, English' : 'עב, עברית'}
     >
       {lang === 'he' ? 'EN' : 'עב'}
     </button>
@@ -59,13 +60,14 @@ export function LanguageToggle() {
 // Sun/moon toggle for light/dark mode; the chosen theme is persisted by
 // SettingsContext so it's remembered on the next visit.
 export function ThemeToggle() {
+  const { t } = useI18n();
   const { settings, toggleTheme } = useSettings();
   const isDark = settings.theme === 'dark';
   return (
     <button
       onClick={toggleTheme}
       className="rounded-full border border-slate-300 p-2 hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800"
-      aria-label="toggle theme"
+      aria-label={`${t('settings.theme')}: ${t(isDark ? 'settings.theme.dark' : 'settings.theme.light')}`}
     >
       {isDark ? (
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">

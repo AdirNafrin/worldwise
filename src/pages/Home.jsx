@@ -26,7 +26,7 @@ export function Home() {
   }, [stats.games]);
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-lg flex-col px-6 pb-10 pt-8">
+    <main className="mx-auto flex min-h-screen max-w-lg flex-col px-6 pb-10 pt-8">
       {/* Header: logo + gradient title truly centered in the row (the two
           flanking grid columns share equal space regardless of the
           language/theme switches' width), switches pinned to the trailing side. */}
@@ -99,6 +99,6 @@ export function Home() {
       </div>
 
       <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
-    </div>
+    </main>
   );
 }

@@ -207,7 +207,7 @@ export function Game() {
   const subject = countryByCode.get(question.countryCode);
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-lg flex-col px-4 pb-8 pt-4">
+    <main className="mx-auto flex min-h-screen max-w-lg flex-col px-4 pb-8 pt-4">
       {/* Top row: quit button, live score/lives/streak. */}
       <div className="flex items-center justify-between gap-3">
         <button
@@ -226,11 +226,11 @@ export function Game() {
 
       {/* Question counter: practice mode has no fixed total, so it just
           shows a running count instead of "X of ∞" (which read as broken). */}
-      <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
+      <h1 className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
         {config.practice
           ? t('game.questionPractice', { current: index + 1 })
           : t('game.question', { current: index + 1, total: ROUND_LENGTH })}
-      </p>
+      </h1>
 
       {!config.practice && (
         <div className="mt-2">
@@ -324,7 +324,7 @@ export function Game() {
           else navigate('/setup', { replace: true });
         }}
       />
-    </div>
+    </main>
   );
 }
 
